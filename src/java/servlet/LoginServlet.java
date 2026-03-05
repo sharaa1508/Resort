@@ -42,6 +42,7 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = req.getSession(true);
             session.setAttribute("userId", user.getUserId());
             session.setAttribute("fullName", user.getFullName());
+            session.setAttribute("email", user.getEmail());
             session.setAttribute("role", role);
 
           if ("ADMIN".equals(role)) {

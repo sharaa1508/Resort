@@ -23,14 +23,19 @@
                 <ul class="nav-links">
                     <li><a href="admin_dashboard.jsp" class="nav-link active"><i class="ri-dashboard-line"></i>
                             Dashboard</a></li>
+                    <li><a href="manage-rooms" class="nav-link"><i class="ri-door-open-line"></i> Manage Rooms</a></li>
+                    <li><a href="manage-users" class="nav-link"><i class="ri-group-line"></i> Manage Users</a></li>
                     <li><a href="addReservation.jsp" class="nav-link"><i class="ri-calendar-check-line"></i> Add
                             Reservation</a></li>
-                    <li><a href="viewReservation.jsp" class="nav-link"><i class="ri-list-check"></i> View
+                    <li><a href="view-reservations" class="nav-link"><i class="ri-list-check"></i> View
                             Reservations</a></li>
-                    <li><a href="generateBill.jsp" class="nav-link"><i class="ri-file-list-3-line"></i> Generate
+                    <li><a href="generate-bill" class="nav-link"><i class="ri-file-list-3-line"></i> Generate
                             Bill</a></li>
-                    <li><a href="reports.jsp" class="nav-link"><i class="ri-bar-chart-box-line"></i> View Reports</a>
+                    <li><a href="view-reports" class="nav-link"><i class="ri-bar-chart-box-line"></i> View Reports</a>
                     </li>
+                    <li><a href="settings" class="nav-link"><i class="ri-settings-4-line"></i> Settings</a></li>
+                    <li><a href="admin_guidelines.jsp" class="nav-link"><i class="ri-book-open-line"></i> Help &
+                            Guidelines</a></li>
                 </ul>
 
                 <a href="logout" class="logout-btn"><i class="ri-logout-circle-line"></i> Logout</a>
@@ -42,15 +47,47 @@
                         <h1>Admin Control Panel</h1>
                         <p>Manage reservations, staff, and analytics.</p>
                     </div>
-                    <div class="user-profile">
-                        <span>Welcome, <br><strong>
-                                <%= name %>
-                            </strong></span>
-                        <div class="avatar">
-                            <%= initial %>
+
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <!-- Premium Real-time Clock Pill -->
+                        <div class="realtime-clock animate-fade-in"
+                            style="background: rgba(255, 255, 255, 0.03); padding: 0.6rem 1.2rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <div
+                                style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); border-right: 1px solid rgba(255,255,255,0.1); padding-right: 1rem;">
+                                <i class="ri-calendar-line" style="color: #3b82f6;"></i>
+                                <span id="clock-date"
+                                    style="font-size: 0.85rem; font-weight: 500; white-space: nowrap;"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+                                <i class="ri-time-line" style="color: #10b981;"></i>
+                                <span id="clock-time"
+                                    style="font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px;"></span>
+                            </div>
+                        </div>
+
+                        <div class="user-profile">
+                            <span>Welcome, <br><strong>
+                                    <%= name %>
+                                </strong></span>
+                            <div class="avatar">
+                                <%= initial %>
+                            </div>
                         </div>
                     </div>
                 </header>
+
+                <script>
+                    function updateClock() {
+                        const now = new Date();
+                        const dateOptions = { weekday: 'short', month: 'short', day: 'numeric' };
+                        const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+
+                        document.getElementById('clock-date').innerText = now.toLocaleDateString('en-US', dateOptions);
+                        document.getElementById('clock-time').innerText = now.toLocaleTimeString('en-US', timeOptions);
+                    }
+                    setInterval(updateClock, 1000);
+                    updateClock();
+                </script>
 
                 <div class="content">
                     <% String addSuccess=request.getParameter("addSuccess"); String msg=(String)
@@ -68,21 +105,41 @@
                                         <div class="card-icon icon-blue"><i class="ri-hotel-bed-fill"></i></div>
                                         <h3>Reservations</h3>
                                         <p>Book a new room or check existing reservations and details.</p>
-                                        <a href="viewReservation.jsp" class="btn-card">Manage</a>
+                                        <a href="view-reservations" class="btn-card">Manage</a>
                                     </div>
 
                                     <div class="glass-card animate-fade-in" style="animation-delay: 0.2s;">
                                         <div class="card-icon icon-purple"><i class="ri-file-text-fill"></i></div>
                                         <h3>Billing</h3>
                                         <p>Generate final bills for guests checking out of the hotel.</p>
-                                        <a href="generateBill.jsp" class="btn-card">Process</a>
+                                        <a href="generate-bill" class="btn-card">Process</a>
                                     </div>
 
                                     <div class="glass-card animate-fade-in" style="animation-delay: 0.3s;">
                                         <div class="card-icon icon-green"><i class="ri-pie-chart-2-fill"></i></div>
                                         <h3>Reports</h3>
                                         <p>View occupancy, revenue, and other analytical reports.</p>
-                                        <a href="reports.jsp" class="btn-card">View</a>
+                                        <a href="view-reports" class="btn-card">View</a>
+                                    </div>
+
+                                    <div class="glass-card animate-fade-in" style="animation-delay: 0.35s;">
+                                        <div class="card-icon"
+                                            style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;"><i
+                                                class="ri-door-open-fill"></i></div>
+                                        <h3>Room Inventory</h3>
+                                        <p>Add, edit, or remove rooms and manage prices.</p>
+                                        <a href="manage-rooms" class="btn-card"
+                                            style="background: #3b82f6; color: white;">Manage Rooms</a>
+                                    </div>
+
+                                    <div class="glass-card animate-fade-in" style="animation-delay: 0.4s;">
+                                        <div class="card-icon"
+                                            style="background: rgba(239, 68, 68, 0.2); color: #ef4444;"><i
+                                                class="ri-group-fill"></i></div>
+                                        <h3>Users Directory</h3>
+                                        <p>View, modify, and deactivate system users or receptionists.</p>
+                                        <a href="manage-users" class="btn-card"
+                                            style="background: #ef4444; color: white;">Manage Users</a>
                                     </div>
                                 </div>
 

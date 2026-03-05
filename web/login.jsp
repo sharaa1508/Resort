@@ -1,48 +1,61 @@
-<%-- 
-    Document   : login.jsp
-    Created on : 1 Mar 2026, 18:38:19
-    Author     : HP
---%>
-
 <%@ page contentType="text/html;charset=UTF-8" %>
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Login</title>
-  <link rel="stylesheet" href="css/login.css">
-</head>
-<body>
-  <div class="card">
-    <h2>Login</h2>
+  <!DOCTYPE html>
+  <html lang="en">
 
-    <% String msg = (String) request.getAttribute("msg"); %>
-    <% if (msg != null) { %>
-      <div class="msg"><%= msg %></div>
-    <% } %>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee & Guest Login | Ocean View Resort</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/auth_new.css">
+  </head>
 
-    <form action="login" method="post">
-      <label>Email</label>
-      <input type="email" name="email" required>
+  <body>
+    <div class="auth-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="ri-hotel-fill"></i>
+        </div>
+        <h1>Ocean View Resort</h1>
+        <p>Welcome back! Please login to your portal.</p>
+      </div>
 
-      <label>Password</label>
-      <input type="password" name="password" required>
+      <% String msg=(String) request.getAttribute("msg"); String success=request.getParameter("success"); if (msg
+        !=null) { %>
+        <div class="alert alert-error">
+          <i class="ri-error-warning-line"></i>
+          <%= msg %>
+        </div>
+        <% } else if ("1".equals(success)) { %>
+          <div class="alert alert-success">
+            <i class="ri-checkbox-circle-line"></i> Signup successful! You can now login.
+          </div>
+          <% } %>
 
-      <button type="submit">Login</button>
-    </form>
+            <form action="login" method="post">
+              <div class="form-group">
+                <label for="email">Portal Access Email</label>
+                <div class="input-wrapper">
+                  <i class="ri-user-6-line"></i>
+                  <input type="email" id="email" name="email" required placeholder="name@oceanview.com">
+                </div>
+              </div>
 
-    <p class="link">
-      New user? <a href="signup.jsp">Create Account</a>
-    </p>
-    <%
-  String success = request.getParameter("success");
-  if ("1".equals(success)) {
-%>
-  <div class="msg" style="background:#d1e7dd;border:1px solid #badbcc;">
-    Signup successful. Please login.
-  </div>
-<%
-  }
-%>
-  </div>
-</body>
-</html>
+              <div class="form-group">
+                <label for="password">Authentication Password</label>
+                <div class="input-wrapper">
+                  <i class="ri-lock-2-line"></i>
+                  <input type="password" id="password" name="password" required placeholder="••••••••••••">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit">Sign In to Dashboard</button>
+            </form>
+
+            <div class="auth-footer">
+              <p>New guest in the resort? <a href="signup.jsp">Register Membership</a></p>
+            </div>
+    </div>
+  </body>
+
+  </html>
