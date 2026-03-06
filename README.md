@@ -3,43 +3,51 @@
 An advanced, computerized reservation system designed for **Ocean View Resort (Galle)** to streamline hotel operations, reduce manual errors, and improve guest management efficiency.
 
 ## 🚀 Key Features
-- **3-Actor Authentication**: Specialized portals for Admin, Receptionist, and Guests.
-- **Reservation Management**: Unique ID generation for guest bookings.
-- **Advanced Billing Engine**: Automated cost calculation based on room rates and duration.
-- **Secure Authentication**: SHA-256 password hashing with unique salts.
-- **Staff Management**: Admin interface to register and manage Receptionists.
-- **Automated Testing**: Comprehensive JUnit test suite for business logic.
+
+### 🔐 Multi-Actor Authentication
+- **Admin**: Full system control, user management, and advanced reporting.
+- **Receptionist**: Booking confirmation, room management, and checkout processing.
+- **Guest (USER)**: Real-time availability checks, personal booking requests, and digital receipts.
+
+### 📅 Reservation Management
+- **Smart Allocation**: Room-specific booking with unique `RES-CODE` generation.
+- **Real-time Status**: Track bookings through PENDING, CONFIRMED, and PAID states.
+- **Automated Validation**: Built-in logic to prevent date overlaps and invalid entries.
+
+### 💰 Financial & Billing Suite (New!)
+- **Dynamic Billing Engine**: Automated cost calculation including 10% Service Tax.
+- **Payment Finalization**: Support for CASH, CARD, and ONLINE payment methods.
+- **Bill Persistence**: All invoices are saved to a dedicated `bills` table with unique `INV-ID`.
+- **Billing History**: Role-based dashboards to view and track all financial transactions.
 
 ## 🏗️ Architecture & Design
 This project follows professional industry standards:
 - **3-Tier Architecture**: Clear separation of Presentation, Business Logic, and Data Access layers.
 - **Design Patterns**:
-  - ✨ **Facade Pattern**: Simplified interface for the frontend.
-  - ✨ **Factory Pattern**: Dynamic room object creation.
-  - ✨ **Chain of Responsibility**: Sequential billing logic (Base Price -> Tax).
-  - ✨ **Observer Pattern**: Automated notification alerts upon booking.
-  - ✨ **DAO Pattern**: Clean database interaction with MySQL.
-  - ✨ **Singleton Pattern**: Managed database connection pool.
+  - ✨ **Facade Pattern**: Unified entry point for complex business operations.
+  - ✨ **Factory Pattern**: Encapsulated creation of specialized Room objects.
+  - ✨ **Chain of Responsibility**: Sequential processing of billing components.
+  - ✨ **Observer Pattern**: Real-time updates across components.
+  - ✨ **DAO Pattern**: Abstracted database interaction logic.
+  - ✨ **Singleton Pattern**: Centralized database connection management via `DBUtil`.
 
 ## 🛠️ Technology Stack
-- **Frontend**: HTML5, Vanilla CSS3 (Modern Glassmorphism Design).
-- **Backend**: Java (Servlets & JSP), Jakarta EE.
-- **Database**: MySQL.
-- **Testing**: JUnit 4.
-- **Build Tool**: Apache Ant.
+- **Frontend**: HTML5, Vanilla CSS3 (Premium Glassmorphism Design, RemixIcons).
+- **Backend**: Java Servlets, JSP, Jakarta EE.
+- **Database**: MySQL (with automated schema migration logic).
+- **Testing**: JUnit 4 for core logic validation.
+- **Build Tool**: Apache Ant / NetBeans Projects.
 
-## 📂 Git Workflow (Task D)
-This project follows a professional branching strategy:
-- `main`: Production-ready code.
-- `dev`: Primary integration branch for development.
-- `frontend`: Feature branch for UI/UX and Dashboard enhancements.
-- **Commit Strategy**: Meaningful, descriptive commit messages documenting daily progress.
+## 📂 Git & Workflow
+This repository follows a professional feature-branching strategy:
+- `main`: Stable, production-ready code.
+- `frontend`: Active development for UI/UX and feature implementation.
+- **Commit History**: Descriptive messages documenting the implementation of the SOLID principles and architectural patterns.
 
-## 🧪 Testing (Task C)
-Automated unit tests are provided in the `/test` directory:
-- `BillingTest`: Validates the calculation engine.
-- `RoomFactoryTest`: Ensures correct room allocation.
-- `PasswordUtilTest`: Verifies security protocols.
+## 🧪 Testing & Validation
+Comprehensive testing is integrated into the build process:
+- **Unit Tests**: Coverage for Billing, Room Selection, and Security protocols.
+- **Test Cases**: 40+ documented test cases covering every functional requirement from login to checkout.
 
 ---
 *Developed for Advanced Programming Assignment - Ocean View Resort System.*
