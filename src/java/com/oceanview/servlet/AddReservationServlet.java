@@ -62,8 +62,8 @@ public class AddReservationServlet extends HttpServlet {
             int roomId = 0;
             String roomIdStr = req.getParameter("roomId");
 
-            if (roomIdStr != null && !roomIdStr.isEmpty()) {
-                roomId = Integer.parseInt(roomIdStr);
+            if (roomIdStr != null && !roomIdStr.trim().isEmpty()) {
+                roomId = Integer.parseInt(roomIdStr.trim());
                 com.oceanview.dao.RoomDAO roomDAO = new com.oceanview.dao.RoomDAOImpl();
                 com.oceanview.model.Room room = roomDAO.getRoomById(roomId);
                 if (room != null) {

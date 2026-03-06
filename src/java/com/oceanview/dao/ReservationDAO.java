@@ -11,4 +11,5 @@ public interface ReservationDAO {
     List<Reservation> getReservationsByEmail(String email) throws Exception;
     boolean updateReservation(Reservation reservation) throws Exception;
     boolean deleteReservation(int id) throws Exception;
+    boolean confirmPayment(Reservation reservation) throws Exception;
 }

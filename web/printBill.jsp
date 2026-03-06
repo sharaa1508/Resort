@@ -325,10 +325,36 @@
                         <div class="action-buttons">
                             <button class="btn btn-print" onclick="window.print()"><i class="ri-printer-line"></i> Print
                                 Invoice</button>
-                            <a href="generate-bill" class="btn btn-back"><i class="ri-arrow-left-line"></i> Back to
-                                Search</a>
-                            <a href="admin_dashboard.jsp" class="btn btn-back"><i class="ri-home-line"></i>
-                                Dashboard</a>
+
+                            <% if (!"PAID".equals(r.getStatus())) { %>
+                                <div
+                                    style="margin: 20px auto; max-width: 300px; background: #f8fafc; border: 1px dashed #10b981; padding: 20px; border-radius: 12px; text-align: left;">
+                                    <form action="confirm-payment" method="post">
+                                        <input type="hidden" name="resNo" value="<%= r.getResNo() %>">
+                                        <label
+                                            style="font-size: 13px; font-weight: 700; color: #475569; display: block; margin-bottom: 8px;">Finalize
+                                            Payment:</label>
+                                        <select name="paymentMethod"
+                                            style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 15px; font-size: 14px;">
+                                            <option value="CASH">Cash Payment</option>
+                                            <option value="CARD">Credit/Debit Card</option>
+                                            <option value="ONLINE">Online Transfer</option>
+                                        </select>
+                                        <button type="submit" class="btn"
+                                            style="background: #10b981; color: white; width: 100%; margin: 0; display: block;">
+                                            <i class="ri-save-3-line"></i> Save to Database
+                                        </button>
+                                    </form>
+                                </div>
+                                <% } %>
+
+                                    <div style="margin-top: 15px;">
+                                        <a href="generate-bill" class="btn btn-back"><i class="ri-arrow-left-line"></i>
+                                            Back
+                                            to Search</a>
+                                        <a href="admin_dashboard.jsp" class="btn btn-back"><i class="ri-home-line"></i>
+                                            Dashboard</a>
+                                    </div>
                         </div>
                     </div>
                 </body>

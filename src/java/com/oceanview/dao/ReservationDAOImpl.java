@@ -51,11 +51,11 @@ public class ReservationDAOImpl implements ReservationDAO {
 
     @Override
     public Reservation getReservationByResNo(String resNo) throws Exception {
-        String sql = "SELECT * FROM reservations WHERE res_no = ?";
+        String sql = "SELECT * FROM reservations WHERE LOWER(res_no) = LOWER(?)";
         try (Connection con = DBUtil.getInstance().getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
              
-            ps.setString(1, resNo);
+            ps.setString(1, resNo.trim());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return extractReservation(rs);
@@ -127,6 +127,22 @@ public class ReservationDAOImpl implements ReservationDAO {
         }
     }
 
+    @Override
+    public boolean confirmPayment(Reservation r) throws Exception {
+        String sql = "UPDATE reservations SET status=?, invoice_id=?, payment_method=?, issued_by=? WHERE id=?";
+        try (Connection con = DBUtil.getInstance().getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+             
+            ps.setString(1, "PAID");
+            ps.setString(2, r.getInvoiceId());
+            ps.setString(3, r.getPaymentMethod());
+            ps.setString(4, r.getIssuedBy());
+            ps.setInt(5, r.getId());
+
+            return ps.executeUpdate() > 0;
+        }
+    }
+
     // Helper map DB rows to Object
     private Reservation extractReservation(ResultSet rs) throws Exception {
         Reservation r = new Reservation();
@@ -142,6 +158,9 @@ public class ReservationDAOImpl implements ReservationDAO {
         r.setStatus(rs.getString("status"));
         r.setUserEmail(rs.getString("user_email"));
         r.setRoomId(rs.getInt("room_id"));
+        r.setInvoiceId(rs.getString("invoice_id"));
+        r.setPaymentMethod(rs.getString("payment_method"));
+        r.setIssuedBy(rs.getString("issued_by"));
         return r;
     }
 }
