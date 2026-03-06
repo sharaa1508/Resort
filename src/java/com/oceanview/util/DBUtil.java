@@ -78,12 +78,22 @@ public class DBUtil {
                     "id INT AUTO_INCREMENT PRIMARY KEY, " +
                     "res_no VARCHAR(50) NOT NULL, " +
                     "guest_name VARCHAR(100), " +
+                    "invoice_id VARCHAR(50), " +
                     "subtotal DOUBLE, " +
                     "tax DOUBLE, " +
                     "grand_total DOUBLE, " +
                     "payment_method VARCHAR(30), " +
                     "issued_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
                     "issued_by VARCHAR(100))");
+
+            // Migration for existing bills table
+            try {
+                stmt.executeUpdate("ALTER TABLE bills ADD COLUMN invoice_id VARCHAR(50)");
+            } catch (SQLException e) {
+                if (!"42S21".equals(e.getSQLState())) {
+                    System.err.println("Migration failed for bills (invoice_id): " + e.getMessage());
+                }
+            }
 
             System.out.println("Migration: Database schema check completed.");
         } catch (SQLException e) {

@@ -29,8 +29,9 @@
                             Reservation</a></li>
                     <li><a href="view-reservations" class="nav-link"><i class="ri-list-check"></i> View
                             Reservations</a></li>
-                    <li><a href="generate-bill" class="nav-link"><i class="ri-file-list-3-line"></i> Generate
-                            Bill</a></li>
+                    <li><a href="generate-bill" class="nav-link"><i class="ri-file-list-3-line"></i> Manage Bills</a>
+                    </li>
+                    <li><a href="view-bills" class="nav-link"><i class="ri-history-line"></i> Billing History</a></li>
                     <li><a href="view-reports" class="nav-link"><i class="ri-bar-chart-box-line"></i> View Reports</a>
                     </li>
                     <li><a href="settings" class="nav-link"><i class="ri-settings-4-line"></i> Settings</a></li>

@@ -53,6 +53,7 @@ public class ConfirmPaymentServlet extends HttpServlet {
                 com.oceanview.model.Bill b = new com.oceanview.model.Bill();
                 b.setResNo(r.getResNo());
                 b.setGuestName(r.getGuestName());
+                b.setInvoiceId(invoiceId); // Set the invoice ID
                 b.setSubtotal(r.getTotalBill());
                 b.setTax(r.getTotalBill() * 0.10);
                 b.setGrandTotal(r.getTotalBill() * 1.10);

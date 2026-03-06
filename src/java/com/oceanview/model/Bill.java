@@ -12,6 +12,7 @@ public class Bill {
     private String paymentMethod;
     private Timestamp issuedAt;
     private String issuedBy;
+    private String invoiceId; // Added invoiceId
 
     // Getters and Setters
     public int getId() { return id; }
@@ -32,4 +33,6 @@ public class Bill {
     public void setIssuedAt(Timestamp issuedAt) { this.issuedAt = issuedAt; }
     public String getIssuedBy() { return issuedBy; }
     public void setIssuedBy(String issuedBy) { this.issuedBy = issuedBy; }
+    public String getInvoiceId() { return invoiceId; }
+    public void setInvoiceId(String invoiceId) { this.invoiceId = invoiceId; }
 }

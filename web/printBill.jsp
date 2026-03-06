@@ -294,26 +294,35 @@
 
                             <div
                                 style="margin-top: 20px; padding-top: 20px; border-top: 1px dashed #e2e8f0; font-size: 13px;">
-                                <div class="total-row">
-                                    <span>Payment Status:</span>
-                                    <span style="color: <%= " PAID".equals(r.getStatus()) ? "#10b981" : "#f59e0b" %>;
-                                        font-weight: 800;">
-                                        <%= r.getStatus() !=null ? r.getStatus() : "PENDING" %>
-                                    </span>
-                                </div>
-                                <div class="total-row">
-                                    <span>Payment Method:</span>
-                                    <span>
-                                        <%= r.getPaymentMethod() !=null ? r.getPaymentMethod() : "CASH" %>
-                                    </span>
-                                </div>
-                                <div class="total-row">
-                                    <span>Issued By:</span>
-                                    <span>
-                                        <%= (r.getIssuedBy() !=null && !r.getIssuedBy().isEmpty()) ? r.getIssuedBy() :
-                                            name %>
-                                    </span>
-                                </div>
+                                <% if (r.getInvoiceId() !=null) { %>
+                                    <div class="total-row">
+                                        <span>Invoice Number:</span>
+                                        <span style="font-family: monospace; font-weight: 700; color: #1e293b;">
+                                            <%= r.getInvoiceId() %>
+                                        </span>
+                                    </div>
+                                    <% } %>
+                                        <div class="total-row">
+                                            <span>Payment Status:</span>
+                                            <span style="color: <%= " PAID".equals(r.getStatus()) ? "#10b981"
+                                                : "#f59e0b" %>;
+                                                font-weight: 800;">
+                                                <%= r.getStatus() !=null ? r.getStatus() : "PENDING" %>
+                                            </span>
+                                        </div>
+                                        <div class="total-row">
+                                            <span>Payment Method:</span>
+                                            <span>
+                                                <%= r.getPaymentMethod() !=null ? r.getPaymentMethod() : "CASH" %>
+                                            </span>
+                                        </div>
+                                        <div class="total-row">
+                                            <span>Issued By:</span>
+                                            <span>
+                                                <%= (r.getIssuedBy() !=null && !r.getIssuedBy().isEmpty()) ?
+                                                    r.getIssuedBy() : name %>
+                                            </span>
+                                        </div>
                             </div>
                         </div>
 

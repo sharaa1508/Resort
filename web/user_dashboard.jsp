@@ -27,7 +27,7 @@
                             Check Availability</a></li>
                     <li><a href="view-reservations" class="nav-link"><i class="ri-calendar-todo-line"></i> My
                             Reservations</a></li>
-                    <li><a href="myBills.jsp" class="nav-link"><i class="ri-bill-line"></i> My Bills</a></li>
+                    <li><a href="view-bills" class="nav-link"><i class="ri-receipt-line"></i> My Bills</a></li>
                     <li><a href="profile.jsp" class="nav-link"><i class="ri-user-settings-line"></i> Profile
                             Settings</a></li>
                     <li><a href="guidelines.jsp" class="nav-link"><i class="ri-question-line"></i> Help & Guidelines</a>

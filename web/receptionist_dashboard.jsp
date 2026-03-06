@@ -31,6 +31,7 @@
                             Reservations</a></li>
                     <li><a href="generate-bill" class="nav-link"><i class="ri-file-list-3-line"></i> Generate
                             Bill</a></li>
+                    <li><a href="view-bills" class="nav-link"><i class="ri-history-line"></i> Billing History</a></li>
                     <li><a href="receptionist_guidelines.jsp" class="nav-link"><i class="ri-book-open-line"></i> Help &
                             Guidelines</a></li>
                 </ul>

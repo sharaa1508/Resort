@@ -12,16 +12,17 @@ public class BillDAOImpl implements BillDAO {
 
     @Override
     public boolean addBill(Bill bill) throws Exception {
-        String sql = "INSERT INTO bills (res_no, guest_name, subtotal, tax, grand_total, payment_method, issued_by) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO bills (res_no, guest_name, invoice_id, subtotal, tax, grand_total, payment_method, issued_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection con = DBUtil.getInstance().getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, bill.getResNo());
             ps.setString(2, bill.getGuestName());
-            ps.setDouble(3, bill.getSubtotal());
-            ps.setDouble(4, bill.getTax());
-            ps.setDouble(5, bill.getGrandTotal());
-            ps.setString(6, bill.getPaymentMethod());
-            ps.setString(7, bill.getIssuedBy());
+            ps.setString(3, bill.getInvoiceId());
+            ps.setDouble(4, bill.getSubtotal());
+            ps.setDouble(5, bill.getTax());
+            ps.setDouble(6, bill.getGrandTotal());
+            ps.setString(7, bill.getPaymentMethod());
+            ps.setString(8, bill.getIssuedBy());
             return ps.executeUpdate() > 0;
         }
     }
@@ -60,6 +61,7 @@ public class BillDAOImpl implements BillDAO {
         b.setId(rs.getInt("id"));
         b.setResNo(rs.getString("res_no"));
         b.setGuestName(rs.getString("guest_name"));
+        b.setInvoiceId(rs.getString("invoice_id"));
         b.setSubtotal(rs.getDouble("subtotal"));
         b.setTax(rs.getDouble("tax"));
         b.setGrandTotal(rs.getDouble("grand_total"));
