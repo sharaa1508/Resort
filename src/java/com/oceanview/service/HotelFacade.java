@@ -75,10 +75,10 @@ public class HotelFacade {
     }
 
     public List<Reservation> getAllReservations() throws Exception {
-        return reservationDAO.getAll();
+        return reservationDAO.getAllReservations();
     }
 
     public Reservation getReservation(String resNo) throws Exception {
-        return reservationDAO.getByNumber(resNo);
+        return reservationDAO.getReservationByResNo(resNo);
     }
 }
